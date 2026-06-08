@@ -5,7 +5,16 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
+/*
+    Generates a no-args constructor. Will generate an error message
+    if such a constructor cannot be written due to the existence of
+    final fields.
+ */
 @NoArgsConstructor
+/*
+    Generates an all-args constructor. An all-args constructor requires
+    one argument for every field in the class.
+ */
 @AllArgsConstructor
 public class Book {
     private Long id;

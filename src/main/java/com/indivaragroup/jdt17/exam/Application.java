@@ -1,5 +1,6 @@
 package com.indivaragroup.jdt17.exam;
 
+import com.indivaragroup.jdt17.exam.challenge.additional.BlueBallProblem;
 import com.indivaragroup.jdt17.exam.challenge.eight.model.Student;
 import com.indivaragroup.jdt17.exam.challenge.eight.repository.StudentRepository;
 import com.indivaragroup.jdt17.exam.challenge.eight.service.StudentService;
@@ -8,7 +9,7 @@ import com.indivaragroup.jdt17.exam.challenge.four.UserSession;
 import com.indivaragroup.jdt17.exam.challenge.nine.model.Book;
 import com.indivaragroup.jdt17.exam.challenge.nine.repository.BookRepository;
 import com.indivaragroup.jdt17.exam.challenge.nine.service.BookService;
-import com.indivaragroup.jdt17.exam.challenge.one.GreetingService;
+import com.indivaragroup.jdt17.exam.challenge.one.service.GreetingService;
 import com.indivaragroup.jdt17.exam.challenge.seven.DatabaseConnection;
 import com.indivaragroup.jdt17.exam.challenge.six.service.CalculatorService;
 import com.indivaragroup.jdt17.exam.challenge.three.impl.Cat;
@@ -61,11 +62,12 @@ public class Application {
 
 		UserSession userSessionOne = challengeFourContext.getBean(UserSession.class);
 		UserSession userSessionTwo = challengeFourContext.getBean(UserSession.class);
-		System.out.println(userSessionOne == userSessionTwo);
+		System.out.println(userSessionOne == userSessionTwo); // false
 
 		challengeFourContext.close();
 		/*
-			Jawaban false, jika singleton pada @Scope -> maka true
+			Jawaban false, jika singleton pada @Scope atau @Scope dihapus -> maka true
+			sebab jika dihapus defaultnya singleton.
 		 */
 
 		/* TASK 5 */
@@ -112,6 +114,7 @@ public class Application {
 		studentService.addStudent(new Student(3L, "Siti"));
 		System.out.println("=== Student List ===");
 		studentService.getAllStudents().forEach(student -> System.out.println(student.getId() + " - " + student.getName()));
+		challengeEightContext.close();
 
 		/* TASK FINAL / TASK 9 */
 		var challengeNineFinalContext = new AnnotationConfigApplicationContext(
@@ -125,6 +128,16 @@ public class Application {
 		bookService.addBook(new Book(3L, "how to clean code"));
 		System.out.println("=== BOOK LIST ===");
 		bookService.getAllBook().forEach(book -> System.out.println(book.getId() + " - " + book.getTitle()));
+		challengeNineFinalContext.close();
+
+		/* ADDITIONAL TASK */
+		var challengeAdditional= new AnnotationConfigApplicationContext(
+				BlueBallProblem.class
+		);
+
+		BlueBallProblem blueBallProblem = challengeAdditional.getBean(BlueBallProblem.class);
+		blueBallProblem.solution();
+		challengeAdditional.close();
 
 
 		SpringApplication.run(Application.class, args);
